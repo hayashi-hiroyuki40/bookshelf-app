@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\RankingController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,7 +36,4 @@ Route::middleware('guest')->group(function () {
 
 Route::get('/', [BookController::class, 'index'])->name('books.index');
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
-
-Route::get('/ranking', function () {
-    return 'ランキングページ（準備中）';
-})->name('ranking.index');
+Route::get('/ranking', [RankingController::class, 'index'])->name('ranking.index');
